@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro de Aeronaves</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Cadastro de Aeronaves</h1>
+            <p>Um projeto simples utilizando Python e Orientação a Objetos.</p>
+        </header>
+
+        <section class="section-card">
+            <h2>Adicionar Nova Aeronave</h2>
+            <form id="cadastro-form">
+                <div class="form-group">
+                    <label for="modelo">Modelo:</label>
+                    <input type="text" id="modelo" required>
+                </div>
+                <div class="form-group">
+                    <label for="ano">Ano:</label>
+                    <input type="number" id="ano" required>
+                </div>
+                <div class="form-group">
+                    <label for="fabricante">Fabricante:</label>
+                    <input type="text" id="fabricante" required>
+                </div>
+                <button type="submit">Cadastrar</button>
+            </form>
+            <div id="status-message"></div>
+        </section>
+        
+        <section class="section-card">
+            <h2>Aeronaves Cadastradas</h2>
+            <ul id="lista-aeronaves">
+                </ul>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const listaAeronaves = document.getElementById('lista-aeronaves');
+            const statusMessage = document.getElementById('status-message');
+            const form = document.getElementById('cadastro-form');
+
+            // Função que simula a chamada ao backend Python
+            function adicionarAeronave(modelo, ano, fabricante) {
+                // requisição para o seu servidor Python
+
+                const aeronave = { modelo, ano, fabricante };
+                
+                // Cria um item de lista e adiciona à ul
+                const novoItem = document.createElement('li');
+                novoItem.textContent = `Modelo: ${aeronave.modelo}, Ano: ${aeronave.ano}, Fabricante: ${aeronave.fabricante}`;
+                listaAeronaves.appendChild(novoItem);
+            }
+
+            // Exemplo de aeronaves iniciais
+            adicionarAeronave('Boeing 747', 1969, 'Boeing');
+            adicionarAeronave('Airbus A320', 1987, 'Airbus');
+
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const modelo = document.getElementById('modelo').value;
+                const ano = document.getElementById('ano').value;
+                const fabricante = document.getElementById('fabricante').value;
+
+                if (modelo && ano && fabricante) {
+                    adicionarAeronave(modelo, ano, fabricante);
+                    form.reset();
+                    statusMessage.textContent = 'Aeronave adicionada com sucesso!';
+                    statusMessage.style.color = 'green';
+                } else {
+                    statusMessage.textContent = 'Por favor, preencha todos os campos.';
+                    statusMessage.style.color = 'red';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
